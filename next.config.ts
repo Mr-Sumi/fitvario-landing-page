@@ -14,6 +14,10 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// Members get their invoice PDF from the API without seeing its address
+const INVOICE_PATH = "/invoice/:id([0-9a-fA-F-]{36})";
+const API_ORIGIN = process.env.API_ORIGIN ?? "https://api.fitvario.com";
+
 const nextConfig: NextConfig = {
   // Pinned so a stray package.json higher up the disk can't change where modules are resolved
   turbopack: { root: path.join(__dirname) },
@@ -23,9 +27,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     // The site lives on www. app-ads.txt is the exception: ad networks only read
     // it at the bare domain, and not all of them follow a redirect from there.
+    // Invoice links are sent with the bare domain, so they open there too.
     return [
       {
-        source: "/:path((?!app-ads\\.txt$).*)",
+        source: "/:path((?!app-ads\\.txt$|invoice/).*)",
         has: [{ type: "host", value: "fitvario.com" }],
         destination: "https://www.fitvario.com/:path",
         permanent: true,
@@ -33,7 +38,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return GONE_PATHS.map((source) => ({ source, destination: "/gone" }));
+    return [
+      ...GONE_PATHS.map((source) => ({ source, destination: "/gone" })),
+      { source: INVOICE_PATH, destination: `${API_ORIGIN}/invoice/:id` },
+    ];
   },
 };
 
