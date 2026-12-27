@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <PageShell wide>
       <Breadcrumbs path="/privacy" />
       <h1 className="mt-6 text-3xl font-semibold tracking-tight text-slate-900">Privacy Policy — Fitvario</h1>
-      <p className="mt-2 text-sm text-slate-500">Last updated: 26 April 2026</p>
+      <p className="mt-2 text-sm text-slate-500">Last updated: 27 December 2026</p>
       <P>
         Fitvario (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) provides a cloud-based gym management software
         platform (web dashboards and mobile applications) for fitness businesses and their members. This Privacy Policy
@@ -89,6 +89,12 @@ export default function PrivacyPage() {
           page-view events, conversion signals, and device identifiers when you interact with our marketing website.
           See Section 4 and our Cookie Policy for details.
         </li>
+        <li>
+          <strong className="text-slate-800">Ads in the mobile app:</strong> some screens of the Fitvario app may show
+          ads from Google AdMob. To show them, Google collects your IP address (which gives an approximate location),
+          app and device identifiers, how you interact with the app and its ads, and diagnostic information such as
+          crash logs. The app does not use your Android advertising ID.
+        </li>
       </ul>
 
       <H2>2. How we use information</H2>
@@ -100,6 +106,7 @@ export default function PrivacyPage() {
         <li>To comply with law, respond to lawful requests, and enforce our Terms of Service.</li>
         <li>To send product updates, promotional messages, or marketing (with appropriate legal basis and opt-out).</li>
         <li>To measure advertising effectiveness via Meta Pixel and similar tools (where you consent).</li>
+        <li>To show ads in the mobile app, and to measure them and prevent ad fraud.</li>
         <li>To detect and prevent fraud, abuse, and security incidents.</li>
       </ul>
 
@@ -144,6 +151,20 @@ export default function PrivacyPage() {
           Meta Pixel on our marketing website to measure ad campaign effectiveness and show relevant advertisements
           on Facebook and Instagram. Meta may receive event data (page views, conversions) and device identifiers.
           Meta&apos;s Data Policy governs their use of this data. You can opt out via our Cookie Policy.
+        </li>
+        <li>
+          <strong className="text-slate-800">Google AdMob (Google LLC):</strong> We use AdMob to show ads in the
+          Fitvario mobile app. We ask Google for non-personalised ads only, which are not based on your past
+          activity. We do not send Google your name, phone number, health data, or measurements for ads. Where the
+          law requires it, the app asks for your choice first, and you can change it later under Ad Privacy Choices.
+          See{" "}
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            className="font-medium text-teal-700 underline-offset-2 hover:underline"
+          >
+            how Google uses data from apps that use its services
+          </a>
+          .
         </li>
         <li>
           <strong className="text-slate-800">WhatsApp Business Cloud API (Meta Platforms):</strong> We send
@@ -256,6 +277,7 @@ export default function PrivacyPage() {
         <li>Government authorities, courts, or law enforcement when required by Indian law or a lawful order.</li>
         <li>A successor entity in a merger, acquisition, or asset sale, with advance notice where required by law.</li>
         <li>Meta Platforms, for advertising measurement via Meta Pixel (where consent is given).</li>
+        <li>Google, for showing and measuring ads in the mobile app, as described in Section 4.</li>
       </ul>
 
       <H2>12. Google Play &amp; app-specific disclosures</H2>
@@ -263,7 +285,7 @@ export default function PrivacyPage() {
         The Fitvario Android app (distributed via Google Play Store) collects data as described in this Privacy Policy
         and our Play Store Data Safety section. The app requests permissions including: Camera (QR scanning), Storage
         (downloading content/reports), Internet (core functionality), Notifications (push alerts), and Biometrics
-        (optional attendance—where device supports it and user enables it). You can review and manage app permissions
+        (optional attendance—where device supports it and user enables it). The app may contain ads. You can review and manage app permissions
         in your device settings. To delete your account and associated data, visit our{" "}
         <a href="/delete-account" className="font-medium text-teal-700 underline-offset-2 hover:underline">
           Delete Account
