@@ -20,6 +20,18 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  async redirects() {
+    // The site lives on www. app-ads.txt is the exception: ad networks only read
+    // it at the bare domain, and not all of them follow a redirect from there.
+    return [
+      {
+        source: "/:path((?!app-ads\\.txt$).*)",
+        has: [{ type: "host", value: "fitvario.com" }],
+        destination: "https://www.fitvario.com/:path",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return GONE_PATHS.map((source) => ({ source, destination: "/gone" }));
   },
